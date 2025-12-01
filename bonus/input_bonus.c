@@ -15,26 +15,30 @@
 int	key_press(int key, t_data *data)
 {
 	if (key == MOVE_FORWARD)
-		data->keys['w'] = true;
+		data->keys[INDEX_KEY_FORWARD] = true;
 	else if (key == MOVE_RIGHT)
-		data->keys['d'] = true;
+		data->keys[INDEX_KEY_RIGHT] = true;
 	else if (key == MOVE_BACK)
-		data->keys['s'] = true;
+		data->keys[INDEX_KEY_BACK] = true;
 	else if (key == MOVE_LEFT)
-		data->keys['a'] = true;
+		data->keys[INDEX_KEY_LEFT] = true;
 	else if (key == KEY_LEFT)
-		data->keys['j'] = true;
+		data->keys[INDEX_KEY_LEFT_TURN] = true;
 	else if (key == KEY_RIGHT)
-		data->keys['l'] = true;
-	else if (key == 'm')
+		data->keys[INDEX_KEY_RIGHT_TURN] = true;
+	else if (key == KEY_SHIFT)
+		data->keys[INDEX_KEY_RUN] = true;
+	else if (key == KEY_ALT)
+		data->keys[INDEX_KEY_WALK] = true;
+	else if (key == MINIMAP)
 		data->minimap_toggle = !data->minimap_toggle;
-	else if (key == 'r')
+	else if (key == RAY)
 		data->ray_toggle = !data->ray_toggle;
-	else if (key == 'f')
+	else if (key == FLASHLIGHT)
 		data->flashlight_toggle = !data->flashlight_toggle;
-	else if (key == 't')
+	else if (key == LIGHT)
 		data->light_toggle = !data->light_toggle;
-	else if (key == 'q' || key == KEY_ESC)
+	else if (key == SECOND_ESC || key == KEY_ESC)
 		exit_cub3d(NULL);
 	return (0);
 }
@@ -42,17 +46,21 @@ int	key_press(int key, t_data *data)
 int	key_release(int key, t_data *data)
 {
 	if (key == MOVE_FORWARD)
-		data->keys['w'] = false;
+		data->keys[INDEX_KEY_FORWARD] = false;
 	else if (key == MOVE_RIGHT)
-		data->keys['d'] = false;
+		data->keys[INDEX_KEY_RIGHT] = false;
 	else if (key == MOVE_BACK)
-		data->keys['s'] = false;
+		data->keys[INDEX_KEY_BACK] = false;
 	else if (key == MOVE_LEFT)
-		data->keys['a'] = false;
+		data->keys[INDEX_KEY_LEFT] = false;
 	else if (key == KEY_LEFT)
-		data->keys['j'] = false;
+		data->keys[INDEX_KEY_LEFT_TURN] = false;
 	else if (key == KEY_RIGHT)
-		data->keys['l'] = false;
+		data->keys[INDEX_KEY_RIGHT_TURN] = false;
+	else if (key == KEY_SHIFT)
+		data->keys[INDEX_KEY_RUN] = false;
+	else if (key == KEY_ALT)
+		data->keys[INDEX_KEY_WALK] = false;
 	return (0);
 }
 

@@ -119,6 +119,7 @@ typedef struct s_data
 	bool		light_toggle;
 	bool		flashlight_toggle;
 	int			apply_darkness;
+	int			movement_speed;
 }				t_data;
 
 #endif // STRUCTURES_BONUS_H

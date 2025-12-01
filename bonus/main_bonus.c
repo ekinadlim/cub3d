@@ -32,6 +32,18 @@ static void	update_animation_frame(t_data *data)
 	}
 }
 
+static void	update_movement_speed(t_data *data)
+{
+	if (data->keys[INDEX_KEY_RUN] && data->keys[INDEX_KEY_WALK])
+		data->movement_speed = DEFAULT_MOVEMENT_SPEED;
+	else if (data->keys[INDEX_KEY_RUN])
+		data->movement_speed = RUNNING_SPEED;
+	else if (data->keys[INDEX_KEY_WALK])
+		data->movement_speed = WALKING_SPEED;
+	else
+		data->movement_speed = DEFAULT_MOVEMENT_SPEED;
+}
+
 int	game_loop(t_data *data)
 {
 	long	current_time;
@@ -43,17 +55,18 @@ int	game_loop(t_data *data)
 		data->delta_time = (current_time - data->time_reference) / 1000.0;
 		data->time_reference = current_time;
 		update_animation_frame(data);
-		if (data->keys['j'] && !data->keys['l'])
+		update_movement_speed(data);
+		if (data->keys[INDEX_KEY_LEFT_TURN] && !data->keys[INDEX_KEY_RIGHT_TURN])
 			turn_left(data, TURN_SPEED * data->delta_time);
-		if (data->keys['l'] && !data->keys['j'])
+		if (data->keys[INDEX_KEY_RIGHT_TURN] && !data->keys[INDEX_KEY_LEFT_TURN])
 			turn_right(data, TURN_SPEED * data->delta_time);
-		if (data->keys['a'] && !data->keys['d'])
+		if (data->keys[INDEX_KEY_LEFT] && !data->keys[INDEX_KEY_RIGHT])
 			move_left(data);
-		if (data->keys['d'] && !data->keys['a'])
+		if (data->keys[INDEX_KEY_RIGHT] && !data->keys[INDEX_KEY_LEFT])
 			move_right(data);
-		if (data->keys['w'] && !data->keys['s'])
+		if (data->keys[INDEX_KEY_FORWARD] && !data->keys[INDEX_KEY_BACK])
 			move_forward(data);
-		if (data->keys['s'] && !data->keys['w'])
+		if (data->keys[INDEX_KEY_BACK] && !data->keys[INDEX_KEY_FORWARD])
 			move_back(data);
 		render_game(data);
 	}

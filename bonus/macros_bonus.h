@@ -27,6 +27,17 @@
 # define KEY_RIGHT	65363
 # define KEY_DOWN	65364
 # define KEY_LEFT	65361
+# define KEY_SHIFT	65505
+# define KEY_ALT	65513
+
+# define INDEX_KEY_FORWARD			0
+# define INDEX_KEY_BACK				1
+# define INDEX_KEY_RIGHT			2
+# define INDEX_KEY_LEFT				3
+# define INDEX_KEY_RIGHT_TURN		4
+# define INDEX_KEY_LEFT_TURN		5
+# define INDEX_KEY_RUN				6
+# define INDEX_KEY_WALK				7
 
 # define COLOR_MASK_SKIP 2
 
@@ -77,6 +88,11 @@
 # define MOVE_BACK 's'
 # define MOVE_RIGHT 'd'
 # define MOVE_LEFT 'a'
+# define MINIMAP 'm'
+# define RAY 'r'
+# define FLASHLIGHT 'f'
+# define LIGHT 't'
+# define SECOND_ESC 'q'
 
 /* -------------- CROSSHAIR ------------- */
 
@@ -84,7 +100,9 @@
 
 /* ---------------- SPEED --------------- */
 
-# define MOVEMENT_SPEED		4
+# define DEFAULT_MOVEMENT_SPEED		4
+# define WALKING_SPEED	1
+# define RUNNING_SPEED	8
 # define TURN_SPEED			150
 # define MOUSE_SENSITIVITY	0.1
 
